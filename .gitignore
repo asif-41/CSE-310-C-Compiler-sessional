@@ -1,0 +1,43 @@
+# Compiled files
+*.exe
+*.out
+*.o
+*.obj
+*.so
+*.dll
+
+# Flex/Bison generated files
+lex.yy.c
+y.tab.c
+y.tab.h
+*.yy.c
+
+# Assembly files
+# *.asm
+*.s
+
+# Debug files
+*.pdb
+*.ilk
+
+# IDE files
+.vscode/
+.vs/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+*~
+
+# Log files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build directories
+build/
+bin/
+obj/

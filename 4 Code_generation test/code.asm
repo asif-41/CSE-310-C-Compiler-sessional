@@ -1,0 +1,549 @@
+
+.MODEL SMALL
+
+.STACK 100H
+
+.DATA
+
+	LF EQU 0Ah
+	NL EQU 0Dh
+	Newline DB LF, NL, "$"
+	Space DB " $"
+
+	Len DW ?
+	RetVar DW ?
+
+	n_1_1 DW ?
+	i_1_1 DW ?
+	n_1_2 DW ?
+	i_1_2 DW ?
+	a_1_3 DW ?
+
+
+	t_0 DW ?
+	t_1 DW ?
+
+
+.CODE
+
+PROC MAIN
+
+	MOV AX, @DATA
+	MOV DS, AX
+
+	CALL MAIN_FUNC
+
+	MOV AH, 4Ch
+	INT 21h
+
+ENDP MAIN
+
+
+
+PROC FUNC		;	int func(int n)
+
+	PUSH AX
+	PUSH BX
+	PUSH CX
+	PUSH DX
+	PUSH t_0
+	PUSH t_1
+
+		;	 if (n==0)
+
+	MOV BX, n_1_1
+	MOV t_0, BX
+
+	MOV t_1, 0d
+
+	PUSH AX
+	PUSH BX
+	PUSH CX
+
+	MOV AX, t_0
+	MOV BX, t_1
+	MOV CX, 5d
+
+	CALL RELOP_FUNC
+
+	MOV t_0, AX
+
+	POP CX
+	POP BX
+	POP AX
+
+
+	CMP t_0, 0d
+	JE IF_LABEL_1_EXIT
+
+	IF_LABEL_1:
+		;	 return 0;
+	MOV t_0, 0d
+	MOV AX, t_0
+	MOV RetVar, AX
+
+	JMP FUNC_RETURN
+		;	 return 0; DONE
+
+
+	IF_LABEL_1_EXIT:
+
+		;	 if (n==0) DONE
+
+
+		; i=n;
+
+	MOV AX, n_1_1
+	MOV t_0, AX
+
+	MOV AX, t_0
+
+	MOV i_1_1, AX
+		; i=n; DONE
+
+
+		;	 return func(n-1)+i;
+
+	PUSH n_1_1
+	PUSH RETVAR
+
+		;	n-1
+
+	MOV BX, n_1_1
+	MOV t_0, BX
+
+	MOV t_1, 1d
+
+	PUSH AX
+	MOV AX, t_0
+	SUB AX, t_1
+	MOV t_0, AX
+	POP AX
+
+	MOV AX, t_0
+	MOV n_1_1, AX
+		;	n-1 DONE
+
+	CALL FUNC
+
+	PUSH AX
+	MOV AX, RETVAR
+	MOV t_0, AX
+	POP AX
+
+	POP RETVAR
+	POP n_1_1
+
+
+	MOV BX, i_1_1
+	MOV t_1, BX
+
+
+	PUSH AX
+	MOV AX, t_0
+	ADD AX, t_1
+	MOV t_0, AX
+	POP AX
+
+	MOV AX, t_0
+	MOV RetVar, AX
+
+	JMP FUNC_RETURN
+		;	 return func(n-1)+i; DONE
+
+	FUNC_RETURN:
+
+	POP t_1
+	POP t_0
+	POP DX
+	POP CX
+	POP BX
+	POP AX
+
+	RET
+
+ENDP FUNC
+
+
+
+PROC FUNC2		;	int func2(int n)
+
+	PUSH AX
+	PUSH BX
+	PUSH CX
+	PUSH DX
+	PUSH t_0
+	PUSH t_1
+
+		;	 if (n==0)
+
+	MOV BX, n_1_2
+	MOV t_0, BX
+
+	MOV t_1, 0d
+
+	PUSH AX
+	PUSH BX
+	PUSH CX
+
+	MOV AX, t_0
+	MOV BX, t_1
+	MOV CX, 5d
+
+	CALL RELOP_FUNC
+
+	MOV t_0, AX
+
+	POP CX
+	POP BX
+	POP AX
+
+
+	CMP t_0, 0d
+	JE IF_LABEL_2_EXIT
+
+	IF_LABEL_2:
+		;	 return 0;
+	MOV t_0, 0d
+	MOV AX, t_0
+	MOV RetVar, AX
+
+	JMP FUNC2_RETURN
+		;	 return 0; DONE
+
+
+	IF_LABEL_2_EXIT:
+
+		;	 if (n==0) DONE
+
+
+		; i=n;
+
+	MOV AX, n_1_2
+	MOV t_0, AX
+
+	MOV AX, t_0
+
+	MOV i_1_2, AX
+		; i=n; DONE
+
+
+		;	 return func(n-1)+i;
+
+	PUSH n_1_1
+	PUSH RETVAR
+
+		;	n-1
+
+	MOV BX, n_1_2
+	MOV t_0, BX
+
+	MOV t_1, 1d
+
+	PUSH AX
+	MOV AX, t_0
+	SUB AX, t_1
+	MOV t_0, AX
+	POP AX
+
+	MOV AX, t_0
+	MOV n_1_1, AX
+		;	n-1 DONE
+
+	CALL FUNC
+
+	PUSH AX
+	MOV AX, RETVAR
+	MOV t_0, AX
+	POP AX
+
+	POP RETVAR
+	POP n_1_1
+
+
+	MOV BX, i_1_2
+	MOV t_1, BX
+
+
+	PUSH AX
+	MOV AX, t_0
+	ADD AX, t_1
+	MOV t_0, AX
+	POP AX
+
+	MOV AX, t_0
+	MOV RetVar, AX
+
+	JMP FUNC2_RETURN
+		;	 return func(n-1)+i; DONE
+
+	FUNC2_RETURN:
+
+	POP t_1
+	POP t_0
+	POP DX
+	POP CX
+	POP BX
+	POP AX
+
+	RET
+
+ENDP FUNC2
+
+
+
+PROC MAIN_FUNC		;	int main()
+
+	PUSH AX
+	PUSH BX
+	PUSH CX
+	PUSH DX
+	PUSH t_0
+
+		; a=func(7);
+
+	PUSH n_1_1
+	PUSH RETVAR
+
+		;	7
+	MOV t_0, 7d
+	MOV AX, t_0
+	MOV n_1_1, AX
+		;	7 DONE
+
+	CALL FUNC
+
+	PUSH AX
+	MOV AX, RETVAR
+	MOV t_0, AX
+	POP AX
+
+	POP RETVAR
+	POP n_1_1
+
+	MOV AX, t_0
+
+	MOV a_1_3, AX
+		; a=func(7); DONE
+
+
+		; PRINTLN(a)
+	PUSH AX
+
+	MOV AX, a_1_3
+	CALL PRINT_NUMBER_FUNC
+	CALL PRINT_NEWLINE_FUNC
+
+	POP AX
+		; PRINTLN(a) DONE
+
+
+		;	 return 0;
+	MOV t_0, 0d
+	MOV AX, t_0
+	MOV RetVar, AX
+
+	JMP MAIN_FUNC_RETURN
+		;	 return 0; DONE
+
+	MAIN_FUNC_RETURN:
+
+	POP t_0
+	POP DX
+	POP CX
+	POP BX
+	POP AX
+
+	RET
+
+ENDP MAIN_FUNC
+
+
+
+PROC RELOP_FUNC
+
+	CMP CX, 1d
+	JE COMPARE_GREATER
+
+	CMP CX, 2d
+	JE COMPARE_GREATER_EQUAL
+
+	CMP CX, 3d
+	JE COMPARE_SMALLER
+
+	CMP CX, 4d
+	JE COMPARE_SMALLER_EQUAL
+
+	CMP CX, 5d
+	JE COMPARE_EQUAL
+
+	CMP CX, 6d
+	JE COMPARE_NOT_EQUAL
+
+	JMP COMPARE_EXIT
+
+
+	COMPARE_GREATER:			;	A > B
+		CMP AX, BX
+		JG COMPARE_SET
+		JMP COMPARE_RESET
+
+	COMPARE_GREATER_EQUAL:			;	A >= B
+		CMP AX, BX
+		JGE COMPARE_SET
+		JMP COMPARE_RESET
+
+	COMPARE_SMALLER:			;	A < B
+		CMP AX, BX
+		JL COMPARE_SET
+		JMP COMPARE_RESET
+
+	COMPARE_SMALLER_EQUAL:			;	A <= B
+		CMP AX, BX
+		JLE COMPARE_SET
+		JMP COMPARE_RESET
+
+	COMPARE_EQUAL:			;	A == B
+		CMP AX, BX
+		JE COMPARE_SET
+		JMP COMPARE_RESET
+
+	COMPARE_NOT_EQUAL:			;	A != B
+		CMP AX, BX
+		JNE COMPARE_SET
+		JMP COMPARE_RESET
+
+	COMPARE_SET:			;	AX = 1
+		MOV AX, 1h
+		JMP COMPARE_EXIT
+
+	COMPARE_RESET:			;	AX = 0
+		MOV AX, 0h
+
+	COMPARE_EXIT:
+		RET
+
+ENDP RELOP_FUNC
+
+
+PROC PRINT_NUMBERS_FUNC			;	PRINTS NUMBERS IN ARRAY BX WITH LEN Len
+
+	PUSH AX
+
+	PRINT_NUMBERS_FUNC_LOOP:
+
+		CMP Len, 0h
+		JE PRINT_NUMBERS_FUNC_LOOP_EXIT
+
+		MOV AX, [BX]
+		ADD BX, 2d
+		SUB Len, 1d
+
+		CALL PRINT_NUMBER_FUNC
+		CALL PRINT_SPACE_FUNC
+		JMP PRINT_NUMBERS_FUNC_LOOP
+
+	PRINT_NUMBERS_FUNC_LOOP_EXIT:
+		CALL PRINT_NEWLINE_FUNC
+
+	POP AX
+	RET
+
+ENDP PRINT_NUMBERS_FUNC
+
+
+PROC PRINT_NUMBER_FUNC			;	PRINTS NUMBER STORED IN AX
+
+	PUSH BX
+	PUSH CX
+	PUSH DX
+
+	MOV CX, AX
+	SHR CX, 15d
+
+	CMP CX, 1d
+	JNE PRINT_NUMBER_FUNC_OKAY
+
+	NOT AX
+	ADD AX, 1d
+	PUSH AX
+
+	MOV DL, "-"
+	MOV AH, 2h
+	INT 21h
+
+	POP AX
+
+	PRINT_NUMBER_FUNC_OKAY:
+
+	MOV CX, 0h
+	MOV BX, 10d
+
+	PRINT_NUMBER_FUNC_LOOP:
+
+		MOV DX, 0h
+		DIV BX
+
+		PUSH DX
+		ADD CX, 1h
+
+		CMP AX, 0h
+		JNE PRINT_NUMBER_FUNC_LOOP
+
+	PRINT_NUMBER_FUNC_DIGIT_LOOP: 
+
+		POP DX
+		MOV AH, 2h
+		ADD DL, 48d
+		INT 21h
+
+		SUB CX, 1h
+		CMP CX, 0h
+		JNE PRINT_NUMBER_FUNC_DIGIT_LOOP
+
+	POP DX
+	POP CX
+	POP BX
+
+	RET
+
+ENDP PRINT_NUMBER_FUNC
+
+
+PROC PRINT_NEWLINE_FUNC
+
+	PUSH AX
+	PUSH DX
+
+	MOV AH, 9h
+	LEA DX, Newline
+	INT 21h
+
+	POP DX
+	POP AX
+
+	RET
+
+ENDP PRINT_NEWLINE_FUNC
+
+
+PROC PRINT_SPACE_FUNC
+
+	PUSH AX
+	PUSH DX
+
+	MOV AH, 9h
+	LEA DX, Space
+	INT 21h
+
+	POP DX
+	POP AX
+
+	RET
+
+ENDP PRINT_SPACE_FUNC
+
+
+
+END
+
